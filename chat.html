@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI FAQ Chatbot</title>
+
+    <link rel="stylesheet"
+          href="css/chat.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ========================= -->
+<!-- SIDEBAR                   -->
+<!-- ========================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-robot"></i>
+
+<h2>AI FAQ</h2>
+
+</div>
+
+<button class="new-chat">
+
+<i class="fa-solid fa-plus"></i>
+
+New Chat
+
+</button>
+
+<div class="search-box">
+
+<input
+type="text"
+placeholder="Search chats...">
+
+<i class="fa-solid fa-search"></i>
+
+</div>
+
+<div class="chat-history">
+
+<h3>
+
+Recent Chats
+
+</h3>
+
+<ul>
+
+<li>
+
+<i class="fa-solid fa-message"></i>
+
+Internship Process
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-message"></i>
+
+Python Questions
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-message"></i>
+
+FastAPI Help
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-message"></i>
+
+Resume Tips
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-message"></i>
+
+Gemini API
+
+</li>
+
+</ul>
+
+</div>
+
+<nav>
+
+<ul>
+
+<li class="active">
+
+<i class="fa-solid fa-comments"></i>
+
+Chat
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-book"></i>
+
+FAQs
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+History
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-user"></i>
+
+Profile
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-gear"></i>
+
+Settings
+
+</li>
+
+<li>
+
+<a href="login.html">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+<div class="sidebar-footer">
+
+<img
+src="assets/avatar.png"
+alt="User">
+
+<div>
+
+<h4>
+
+Rhenius
+
+</h4>
+
+<p>
+
+Premium User
+
+</p>
+
+</div>
+
+</div>
+
+</aside>
+
+<!-- ========================= -->
+<!-- MAIN CONTENT              -->
+<!-- ========================= -->
+
+<main class="chat-main">
+
+<header class="topbar">
+
+<div class="left">
+
+<h2>
+
+AI FAQ Assistant
+
+</h2>
+
+</div>
+
+<div class="top-icons">
+
+<button>
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+<button id="darkMode">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+<button>
+
+<i class="fa-solid fa-user-circle"></i>
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ========================= -->
+<!-- WELCOME SECTION           -->
+<!-- ========================= -->
+
+<section class="welcome">
+
+<div class="robot">
+
+<i class="fa-solid fa-robot"></i>
+
+</div>
+
+<h1>
+
+Hello 👋
+
+</h1>
+
+<h2>
+
+How can I help you today?
+
+</h2>
+
+<p>
+
+Ask anything.
+
+Search FAQs.
+
+Generate AI answers.
+
+Save chat history.
+
+</p>
+
+</section>
+
+<!-- ========================= -->
+<!-- SUGGESTED QUESTIONS       -->
+<!-- ========================= -->
+
+<section class="suggestions">
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<p>
+
+How do I apply for internships?
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-code"></i>
+
+<p>
+
+Explain FastAPI basics.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-book"></i>
+
+<p>
+
+Generate interview questions.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<p>
+
+Project ideas for beginners.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CHAT WINDOW               -->
+<!-- ========================= -->
+
+<section class="chat-window">
+
+<div class="chat-date">
+
+Today
+
+</div>
+<!-- ===================================================== -->
+<!--                 USER MESSAGE 1                         -->
+<!-- ===================================================== -->
+
+<div class="message user-message">
+
+    <div class="message-content">
+
+        <p>
+
+            Hello! Can you explain what FastAPI is?
+
+        </p>
+
+        <span class="time">
+
+            10:15 AM
+
+        </span>
+
+    </div>
+
+    <div class="avatar">
+
+        <img src="assets/avatar.png"
+             alt="User">
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 AI MESSAGE 1                           -->
+<!-- ===================================================== -->
+
+<div class="message bot-message">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-robot"></i>
+
+    </div>
+
+    <div class="message-content">
+
+        <p>
+
+            FastAPI is a modern, high-performance Python framework
+            used to build REST APIs quickly and efficiently.
+
+            It supports automatic API documentation, type hints,
+            asynchronous programming, and high performance.
+
+        </p>
+
+        <div class="message-actions">
+
+            <button>
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy
+
+            </button>
+
+            <button>
+
+                <i class="fa-regular fa-thumbs-up"></i>
+
+            </button>
+
+            <button>
+
+                <i class="fa-regular fa-thumbs-down"></i>
+
+            </button>
+
+            <button>
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Regenerate
+
+            </button>
+
+        </div>
+
+        <span class="time">
+
+            10:16 AM
+
+        </span>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                  CODE BLOCK                            -->
+<!-- ===================================================== -->
+
+<div class="message bot-message">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-code"></i>
+
+    </div>
+
+    <div class="message-content">
+
+        <p>
+
+            Example FastAPI Program:
+
+        </p>
+
+<pre><code>
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message":"Hello World"}
+</code></pre>
+
+        <div class="message-actions">
+
+            <button>
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                IMAGE RESPONSE                          -->
+<!-- ===================================================== -->
+
+<div class="message bot-message">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-image"></i>
+
+    </div>
+
+    <div class="message-content">
+
+        <p>
+
+            Here is a sample system architecture.
+
+        </p>
+
+        <img
+            src="assets/architecture.png"
+            alt="Architecture">
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 FILE ATTACHMENT                        -->
+<!-- ===================================================== -->
+
+<div class="message bot-message">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-file"></i>
+
+    </div>
+
+    <div class="message-content">
+
+        <div class="file-box">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            <div>
+
+                <h4>
+
+                    FastAPI_Guide.pdf
+
+                </h4>
+
+                <small>
+
+                    1.4 MB
+
+                </small>
+
+            </div>
+
+            <button>
+
+                Download
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                  USER MESSAGE 2                        -->
+<!-- ===================================================== -->
+
+<div class="message user-message">
+
+    <div class="message-content">
+
+        <p>
+
+            Can you also explain SQLite?
+
+        </p>
+
+        <span class="time">
+
+            10:20 AM
+
+        </span>
+
+    </div>
+
+    <div class="avatar">
+
+        <img
+            src="assets/avatar.png"
+            alt="User">
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 AI MESSAGE 2                           -->
+<!-- ===================================================== -->
+
+<div class="message bot-message">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-robot"></i>
+
+    </div>
+
+    <div class="message-content">
+
+        <p>
+
+            SQLite is a lightweight relational database that stores
+            the entire database inside a single file.
+
+            It is perfect for beginner projects,
+            prototypes, and small applications.
+
+        </p>
+
+        <ul>
+
+            <li>No separate server</li>
+
+            <li>Zero configuration</li>
+
+            <li>Very fast</li>
+
+            <li>Open Source</li>
+
+        </ul>
+
+        <div class="message-actions">
+
+            <button>
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy
+
+            </button>
+
+            <button>
+
+                <i class="fa-regular fa-thumbs-up"></i>
+
+            </button>
+
+            <button>
+
+                <i class="fa-regular fa-thumbs-down"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 TYPING INDICATOR                       -->
+<!-- ===================================================== -->
+
+<div class="message bot-message typing">
+
+    <div class="avatar">
+
+        <i class="fa-solid fa-robot"></i>
+
+    </div>
+
+    <div class="typing-box">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--             SUGGESTED FOLLOW-UP PROMPTS                -->
+<!-- ===================================================== -->
+
+<div class="follow-up">
+
+    <h3>
+
+        Suggested Questions
+
+    </h3>
+
+    <div class="follow-grid">
+
+        <button>
+
+            Explain JWT Authentication
+
+        </button>
+
+        <button>
+
+            Show FastAPI CRUD Example
+
+        </button>
+
+        <button>
+
+            Difference Between Flask & FastAPI
+
+        </button>
+
+        <button>
+
+            Connect SQLite with FastAPI
+
+        </button>
+
+    </div>
+
+</div>
+<!-- ===================================================== -->
+<!--                  CHAT INPUT AREA                       -->
+<!-- ===================================================== -->
+
+</section>
+
+<section class="chat-input-container">
+
+    <div class="chat-tools">
+
+        <button title="Attach File">
+
+            <i class="fa-solid fa-paperclip"></i>
+
+        </button>
+
+        <button title="Upload Image">
+
+            <i class="fa-solid fa-image"></i>
+
+        </button>
+
+        <button title="Emoji">
+
+            <i class="fa-regular fa-face-smile"></i>
+
+        </button>
+
+        <button title="Voice">
+
+            <i class="fa-solid fa-microphone"></i>
+
+        </button>
+
+    </div>
+
+    <div class="chat-input">
+
+        <textarea
+            placeholder="Type your message here..."
+            rows="1"></textarea>
+
+        <button class="send-btn">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Send
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!--                 QUICK ACTION BUTTONS                   -->
+<!-- ===================================================== -->
+
+<section class="quick-actions">
+
+    <button>
+
+        <i class="fa-solid fa-bolt"></i>
+
+        Summarize
+
+    </button>
+
+    <button>
+
+        <i class="fa-solid fa-language"></i>
+
+        Translate
+
+    </button>
+
+    <button>
+
+        <i class="fa-solid fa-code"></i>
+
+        Generate Code
+
+    </button>
+
+    <button>
+
+        <i class="fa-solid fa-file-lines"></i>
+
+        Explain File
+
+    </button>
+
+</section>
+
+<!-- ===================================================== -->
+<!--                  SETTINGS MODAL                        -->
+<!-- ===================================================== -->
+
+<div class="modal" id="settingsModal">
+
+    <div class="modal-content">
+
+        <h2>
+
+            Settings
+
+        </h2>
+
+        <label>
+
+            Theme
+
+        </label>
+
+        <select>
+
+            <option>Light</option>
+
+            <option>Dark</option>
+
+            <option>System Default</option>
+
+        </select>
+
+        <label>
+
+            Font Size
+
+        </label>
+
+        <select>
+
+            <option>Small</option>
+
+            <option selected>Medium</option>
+
+            <option>Large</option>
+
+        </select>
+
+        <label>
+
+            Chat History
+
+        </label>
+
+        <input type="checkbox" checked>
+
+        <label>
+
+            Notifications
+
+        </label>
+
+        <input type="checkbox" checked>
+
+        <div class="modal-buttons">
+
+            <button>
+
+                Save
+
+            </button>
+
+            <button>
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                  LOGOUT MODAL                          -->
+<!-- ===================================================== -->
+
+<div class="modal" id="logoutModal">
+
+    <div class="modal-content">
+
+        <h2>
+
+            Logout
+
+        </h2>
+
+        <p>
+
+            Are you sure you want to logout?
+
+        </p>
+
+        <div class="modal-buttons">
+
+            <button>
+
+                Yes
+
+            </button>
+
+            <button>
+
+                No
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 FOOTER                                 -->
+<!-- ===================================================== -->
+
+<footer class="chat-footer">
+
+    <p>
+
+        AI FAQ Chatbot © 2026 | Built with ❤️ using HTML, CSS, JavaScript & FastAPI
+
+    </p>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                  JAVASCRIPT                            -->
+<!-- ===================================================== -->
+
+<script src="js/chat.js"></script>
+
+</body>
+
+</html>
