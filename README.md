@@ -162,37 +162,7 @@ using **Live Server** in Visual Studio Code.
 
 ---
 
-# 📸 Screenshots
 
-### 🏠 Home Page
-
-(Add Screenshot)
-
----
-
-### 🔐 Login Page
-
-(Add Screenshot)
-
----
-
-### 📝 Register Page
-
-(Add Screenshot)
-
----
-
-### 💬 Chat Page
-
-(Add Screenshot)
-
----
-
-### 👨‍💼 Admin Dashboard
-
-(Add Screenshot)
-
----
 
 # 🎯 Key Features
 
